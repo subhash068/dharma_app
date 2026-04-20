@@ -1,0 +1,33 @@
+﻿# Flutter
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/build/
+mobile/.packages
+mobile/.pub-cache/
+mobile/.metadata
+mobile/android/.gradle/
+mobile/android/app/google-services.json
+mobile/lib/firebase_options.dart
+mobile/test/
+# Node
+functions/node_modules/
+functions/lib/
+admin/node_modules/
+admin/dist/
+
+# Firebase
+.firebase/
+firebase-debug.log
+
+.claude/
+.tools/
+.agents/
+infra/node_modules/
+infra/tests/
+
+
+# IDE
+.vscode/
+.idea/
+*.iml

@@ -1,0 +1,88 @@
+Perfect. Use this exact sequence in PowerShell to set up Firebase end-to-end for this project.
+
+# 0) Go to repo root
+cd c:\Users\windows-11\Documents\dharma_app
+
+# 1) Install Firebase CLI (if needed) and login
+npm install -g firebase-tools
+firebase login
+
+# 2) Create Firebase project (or skip if already created)
+firebase projects:create roots-learning-prod --display-name "Roots Learning Prod"
+firebase use --add
+# choose roots-learning-prod
+
+# 3) Enable products in Firebase Console (one-time, UI)
+# - Authentication (Email/Password + Google)
+# - Firestore Database
+# - Storage
+# - Cloud Messaging
+# - (Optional now) Crashlytics/Analytics via Android app
+
+# 4) Link local repo to project
+firebase use roots-learning-prod
+
+
+# 5) Deploy Firestore rules/indexes from this repo
+firebase deploy --only firestore:rules,firestore:indexes
+
+
+# 6) Install and configure FlutterFire (mobile)
+dart pub global activate flutterfire_cli
+flutterfire configure --project=roots-learning-prod --platforms=android --android-package-name=com.example.roots_learning_app
+# This generates/updates mobile/lib/firebase_options.dart and Android Firebase wiring
+
+
+# 7) Create Firebase Web App for admin
+firebase apps:create WEB roots-admin --project roots-learning-prod
+firebase apps:list --project roots-learning-prod
+# copy WEB appId from output
+firebase apps:sdkconfig WEB <WEB_APP_ID> --project roots-learning-prod
+# Copy values into admin/.env
+
+
+Create admin/.env from template:
+cd admin
+Copy-Item .env.example .env
+# then paste real VITE_FIREBASE_* values from sdkconfig output
+cd ..
+
+
+# 8) Set Cloud Functions secrets/env
+firebase functions:secrets:set OPENAI_API_KEY
+firebase functions:secrets:set GOOGLE_SERVICE_ACCOUNT_JSON
+# paste full service-account JSON when prompted
+
+
+Set non-secret env in functions/.env (create file):
+cd functions
+@"
+OPENAI_MODEL=gpt-4.1-mini
+AI_DAILY_LIMIT=20
+PLAY_ALLOWED_PRODUCT_IDS=roots_premium_monthly
+"@ | Set-Content -Encoding ascii .env
+cd ..
+
+
+# 9) Build + deploy functions
+cd functions
+npm install
+npm run build
+cd ..
+firebase deploy --only functions
+
+
+# 10) Run locally
+# Terminal A
+cd c:\Users\windows-11\Documents\dharma_app\functions
+npm run serve
+
+# Terminal B
+cd c:\Users\windows-11\Documents\dharma_app\admin
+npm install
+npm run dev
+
+# Terminal C (if Flutter installed)
+cd c:\Users\windows-11\Documents\dharma_app\mobile
+flutter pub get
+flutter run

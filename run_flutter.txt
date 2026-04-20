@@ -1,0 +1,11 @@
+$SDK="$env:LOCALAPPDATA\Android\Sdk"   # your Android SDK root
+$SM="C:\tools\cmdline-tools\bin\sdkmanager.bat"   # if your file is here
+# If not, try: C:\tools\cmdline-tools\latest\bin\sdkmanager.bat
+
+& $SM --sdk_root="$SDK" "cmdline-tools;latest" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+flutter doctor --android-licenses
+flutter doctor -v
+or
+
+flutter run -d ZD222CCFRJ
+

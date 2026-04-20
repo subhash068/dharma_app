@@ -1,0 +1,27 @@
+You need to install Flutter first. On your Windows machine, do this:
+
+# 1) Create tools folder
+New-Item -ItemType Directory -Force -Path C:\tools | Out-Null
+
+# 2) Download Flutter stable SDK zip
+Invoke-WebRequest -Uri "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_3.29.0-stable.zip" -OutFile "C:\tools\flutter.zip"
+
+# 3) Extract
+Expand-Archive -Path "C:\tools\flutter.zip" -DestinationPath "C:\tools" -Force
+
+# 4) Add Flutter to PATH for current shell
+$env:Path = "C:\tools\flutter\bin;$env:Path"
+
+# 5) Verify
+flutter --version
+To make PATH permanent:
+
+setx PATH "$($env:PATH);C:\tools\flutter\bin"
+# Then open a new terminal and run:
+
+flutter doctor
+# After Flutter works, create native folders in your project:
+
+cd c:\Users\windows-11\Documents\dharma_app\mobile
+flutter create .
+# Then you’ll have mobile/android/app/build.gradle.kts and can continue Firebase app registration.

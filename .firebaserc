@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "roots-learning-prod",
+    "dharma_app": "roots-learning-prod"
+  },
+  "targets": {},
+  "etags": {}
+}

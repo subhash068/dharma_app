@@ -1,0 +1,35 @@
+# 1) Admin (React)
+cd c:\Users\windows-11\Documents\dharma_app\admin
+Copy-Item .env.example .env   # first time only, then fill real Firebase values
+npm install
+npm run dev
+# open: http://localhost:5173
+
+
+
+# 2) Functions (Firebase Cloud Functions)
+cd c:\Users\windows-11\Documents\dharma_app\functions
+npm install
+npm run build
+npm run test
+npm run serve
+
+
+
+# 3) Infra Rules Tests (safe runner)
+cd c:\Users\windows-11\Documents\dharma_app
+npm --prefix infra install
+npm --prefix infra run test:safe
+
+
+
+# 4) Mobile (Flutter)
+cd c:\Users\windows-11\Documents\dharma_app\mobile
+flutter pub get
+flutter run
+
+
+# Optional: run admin production build
+cd c:\Users\windows-11\Documents\dharma_app\admin
+npm run build
+npm run preview

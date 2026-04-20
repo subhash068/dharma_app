@@ -1,0 +1,14 @@
+{
+  "name": "roots-infra-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:safe": "powershell -ExecutionPolicy Bypass -File ./scripts/run-firestore-rules-safe.ps1"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^3.0.2",
+    "firebase-admin": "^13.0.0",
+    "vitest": "^2.1.3"
+  }
+}
